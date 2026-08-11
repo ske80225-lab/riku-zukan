@@ -180,7 +180,8 @@
   .btn-danger{background:#fff;color:#c0392b;border:1px solid #e8a8a4;width:100%;margin-top:14px;}
   .btn-sm{padding:10px;font-size:14px;}
   footer{text-align:center;color:var(--ink-soft);font-size:11px;padding:18px 0 8px;opacity:.7;}
-  .search-bar{position:relative;margin:10px 0 6px;}
+  .sticky-header{position:sticky;top:0;z-index:100;background:var(--bg);padding:10px 0 6px;}
+  .search-bar{position:relative;margin:0 0 6px;}
   .search-bar input{width:100%;padding:12px 14px 12px 40px;border:1px solid #d0d0d0;border-radius:10px;
     font-size:15px;font-family:inherit;background:#ffffff;color:var(--ink);}
   .search-bar input:focus{outline:none;border-color:var(--accent);}
@@ -220,15 +221,17 @@
 
   <div id="banner"></div>
 
-  <div class="search-bar">
-    <span class="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="キーワードでけんさく…">
-    <button class="clear-btn" id="searchClear">×</button>
-  </div>
+  <div class="sticky-header">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="キーワードでけんさく…">
+      <button class="clear-btn" id="searchClear">×</button>
+    </div>
 
-  <div class="view-toggle" id="viewToggle">
-    <button class="active" id="btnGrid" title="サムネイル">▦</button>
-    <button id="btnList" title="リスト">☰</button>
+    <div class="view-toggle" id="viewToggle">
+      <button class="active" id="btnGrid" title="サムネイル">▦</button>
+      <button id="btnList" title="リスト">☰</button>
+    </div>
   </div>
   <div class="grid" id="grid"></div>
 </div>
