@@ -212,6 +212,33 @@
     border-top-color:#fff;border-radius:50%;animation:sp .6s linear infinite;vertical-align:-2px;margin-right:6px;}
   @keyframes sp{to{transform:rotate(360deg);}}
   .saving{opacity:.5;pointer-events:none;}
+
+  /* --- HP・わざ --- */
+  .hp-box{background:#ffffff;border:1px solid #d0d0d0;border-radius:12px;padding:12px 14px;margin-bottom:12px;}
+  .hp-box .lab{font-size:13px;font-weight:700;margin-bottom:8px;display:block;}
+  .hp-ctrl{display:flex;align-items:center;gap:10px;}
+  .hp-ctrl input[type=range]{flex:1;accent-color:var(--hp);}
+  .hp-ctrl input[type=text]{width:78px;text-align:center;font-weight:800;font-size:18px;padding:8px 6px;}
+  .hp-hint{font-size:11px;color:var(--ink-soft);margin-top:6px;}
+  .move-section{margin-bottom:12px;}
+  .move-section .lab{font-size:13px;font-weight:700;margin-bottom:8px;display:block;}
+  .move-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .move-row .mno{font-size:12px;font-weight:800;color:var(--ink-soft);width:18px;flex:none;text-align:center;}
+  .move-row input.mname{flex:1;min-width:0;}
+  .move-row input.mdmg{width:84px;flex:none;text-align:center;}
+  .move-row .mdlab{font-size:11px;color:var(--ink-soft);flex:none;}
+  .detail-hp{display:flex;align-items:center;gap:10px;background:#ffffff;border:1px solid #d0d0d0;
+    border-radius:12px;padding:10px 12px;margin:0 0 12px;}
+  .detail-hp .hplab{font-size:13px;font-weight:800;color:var(--ink);flex:none;}
+  .detail-hp .hpbar{flex:1;height:10px;border-radius:6px;background:#eee;overflow:hidden;}
+  .detail-hp .hpbar i{display:block;height:100%;background:var(--hp);border-radius:6px;}
+  .detail-hp .hpval{font-size:15px;font-weight:800;flex:none;min-width:56px;text-align:right;}
+  .detail-moves{margin:0 0 14px;}
+  .detail-moves h3{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:16px;margin:0 0 8px;text-align:center;}
+  .detail-moves .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:#ffffff;border:1px solid #d0d0d0;border-radius:12px;padding:10px 12px;margin-bottom:8px;}
+  .detail-moves .mrow .nm{font-size:14px;font-weight:700;}
+  .detail-moves .mrow .dm{font-size:14px;font-weight:800;color:var(--atk);flex:none;}
 </style>
 </head>
 <body>
@@ -247,6 +274,15 @@
     <p class="detail-num" id="detailNum"></p>
     <h2 class="detail-name" id="detailName"></h2>
     <p class="detail-desc" id="detailDesc"></p>
+    <div class="detail-hp" id="detailHp">
+      <span class="hplab">❤️ HP</span>
+      <span class="hpbar"><i id="detailHpBar"></i></span>
+      <span class="hpval" id="detailHpVal"></span>
+    </div>
+    <div class="detail-moves" id="detailMoves">
+      <h3>⚔️ わざ</h3>
+      <div id="detailMoveList"></div>
+    </div>
     <div class="detail-chart" id="detailChart"></div>
     <div class="stat-list" id="detailStats"></div>
     <div class="evo-section" id="evoSection">
@@ -279,6 +315,24 @@
     <label class="fld"><span class="lab">せつめい</span>
       <textarea id="fDesc" placeholder="キャラクターのせつめいをかこう" maxlength="200" rows="3"
         style="width:100%;padding:12px 14px;border:1px solid #d0d0d0;border-radius:10px;font-size:15px;font-family:inherit;background:#ffffff;color:var(--ink);resize:vertical;"></textarea></label>
+
+    <div class="hp-box">
+      <span class="lab">❤️ HP</span>
+      <div class="hp-ctrl">
+        <input type="range" id="fHpRange" min="10" max="500" step="1" value="100">
+        <input type="text" inputmode="numeric" id="fHp" value="100">
+      </div>
+      <div class="hp-hint">10 〜 500 のあいだで えらべます</div>
+    </div>
+
+    <div class="move-section">
+      <span class="lab">⚔️ わざ（さいだい4つ）</span>
+      <div class="move-row"><span class="mno">1</span><input type="text" class="mname" id="mv_name_1" placeholder="わざの なまえ" maxlength="20"><span class="mdlab">ダメージ</span><input type="text" class="mdmg" inputmode="numeric" id="mv_dmg_1" placeholder="0"></div>
+      <div class="move-row"><span class="mno">2</span><input type="text" class="mname" id="mv_name_2" placeholder="わざの なまえ" maxlength="20"><span class="mdlab">ダメージ</span><input type="text" class="mdmg" inputmode="numeric" id="mv_dmg_2" placeholder="0"></div>
+      <div class="move-row"><span class="mno">3</span><input type="text" class="mname" id="mv_name_3" placeholder="わざの なまえ" maxlength="20"><span class="mdlab">ダメージ</span><input type="text" class="mdmg" inputmode="numeric" id="mv_dmg_3" placeholder="0"></div>
+      <div class="move-row"><span class="mno">4</span><input type="text" class="mname" id="mv_name_4" placeholder="わざの なまえ" maxlength="20"><span class="mdlab">ダメージ</span><input type="text" class="mdmg" inputmode="numeric" id="mv_dmg_4" placeholder="0"></div>
+    </div>
+
     <div class="chart-box"><div id="sheetChart"></div></div>
     <div class="stat-row"><span class="slab"><span class="dot" style="background:var(--atk)"></span>こうげき</span><input type="text" inputmode="numeric" id="s_atk" value="0"></div>
     <div class="stat-row"><span class="slab"><span class="dot" style="background:var(--hp)"></span>たいりょく</span><input type="text" inputmode="numeric" id="s_hp" value="0"></div>
@@ -507,6 +561,43 @@ window.__SEED__=[{"name": "カービィ", "no": 1, "atk": 1000, "hp": 4000, "def
   function setPhoto(content){ photoHolder.innerHTML=content; photoHolder.style.display='block'; photoHint.style.display='none'; }
   function clearPhoto(){ photoHolder.innerHTML=''; photoHolder.style.display='none'; photoHint.style.display='flex'; }
 
+  // ===== HP（10〜500）=====
+  const HP_MIN=10, HP_MAX=500, HP_DEFAULT=100;
+  function clampHp(v){ v=parseInt(v,10); if(isNaN(v)) v=HP_DEFAULT; return Math.max(HP_MIN,Math.min(HP_MAX,v)); }
+  function setHpValue(v,{syncText=true}={}){
+    const n=clampHp(v);
+    $('fHpRange').value=n;
+    if(syncText) $('fHp').value=n;
+  }
+  $('fHpRange').addEventListener('input',e=>{ $('fHp').value=e.target.value; });
+  $('fHp').addEventListener('input',e=>{
+    const raw=e.target.value.replace(/[^0-9]/g,'');
+    e.target.value=raw;
+    if(raw==='')return;
+    setHpValue(raw,{syncText:false});
+  });
+  $('fHp').addEventListener('blur',e=>{ setHpValue(e.target.value); });
+
+  // ===== わざ（さいだい4つ）=====
+  const MOVE_SLOTS=[1,2,3,4];
+  function readMoves(){
+    return MOVE_SLOTS.map(i=>({
+      name:($('mv_name_'+i).value||'').trim(),
+      damage:parseInt(($('mv_dmg_'+i).value||'').replace(/[^0-9]/g,''),10)||0
+    })).filter(m=>m.name);
+  }
+  function fillMoves(moves){
+    const list=Array.isArray(moves)?moves:[];
+    MOVE_SLOTS.forEach((i,idx)=>{
+      const m=list[idx]||{};
+      $('mv_name_'+i).value=m.name||'';
+      $('mv_dmg_'+i).value=(m.name&&m.damage!=null)?m.damage:'';
+    });
+  }
+  MOVE_SLOTS.forEach(i=>{
+    $('mv_dmg_'+i).addEventListener('input',e=>{ e.target.value=e.target.value.replace(/[^0-9]/g,''); });
+  });
+
   function readStats(){const o={};STAT_META.forEach(([k])=>o[k]=parseInt(fields[k].value,10)||0);return o;}
   function updateSheetChart(){ $('sheetChart').innerHTML=radarChart(readStats(),{size:240,labels:true}); }
   STAT_META.forEach(([k])=>fields[k].addEventListener('input',updateSheetChart));
@@ -522,6 +613,19 @@ window.__SEED__=[{"name": "カービィ", "no": 1, "atk": 1000, "hp": 4000, "def
     $('detailName').textContent=it.name||'なまえなし';
     $('detailDesc').textContent=it.description||'';
     $('detailDesc').style.display=it.description?'block':'none';
+    // HP
+    const hp = it.maxHp!=null ? clampHp(it.maxHp) : null;
+    $('detailHp').style.display = hp!=null ? 'flex' : 'none';
+    if(hp!=null){
+      $('detailHpBar').style.width = (hp/HP_MAX*100).toFixed(1)+'%';
+      $('detailHpVal').textContent = hp;
+    }
+    // わざ
+    const moves = Array.isArray(it.moves) ? it.moves.filter(m=>m&&m.name) : [];
+    $('detailMoves').style.display = moves.length ? 'block' : 'none';
+    $('detailMoveList').innerHTML = moves.slice(0,4).map(m=>
+      `<div class="mrow"><span class="nm">${esc(m.name)}</span><span class="dm">${parseInt(m.damage,10)||0}</span></div>`
+    ).join('');
     $('detailChart').innerHTML=radarChart(it,{size:260,labels:true});
     $('detailStats').innerHTML=STAT_META.map(([k,lab,cssvar])=>{
       const v=it[k]??0;
@@ -648,6 +752,8 @@ window.__SEED__=[{"name": "カービィ", "no": 1, "atk": 1000, "hp": 4000, "def
     sheetTitle.textContent=it?'へんしゅう':'あたらしいキャラクター';
     fName.value=it?(it.name||''):'';
     $('fDesc').value=it?(it.description||''):'';
+    setHpValue(it&&it.maxHp!=null?it.maxHp:HP_DEFAULT);
+    fillMoves(it?it.moves:null);
     STAT_META.forEach(([k])=>fields[k].value=it?(it[k]??0):0);
     updateSheetChart();
     if(it&&it.imageUrl) setPhoto(`<img src="${it.imageUrl}" style="width:100%;height:100%;object-fit:cover">`);
@@ -715,7 +821,8 @@ window.__SEED__=[{"name": "カービィ", "no": 1, "atk": 1000, "hp": 4000, "def
     btnSave.classList.add('saving');
     btnSave.innerHTML='<span class="spin"></span>ほぞん中…';
     try{
-      const data={name, description:$('fDesc').value.trim(), evolutions:pendingEvos.filter(Boolean)};
+      const data={name, description:$('fDesc').value.trim(), evolutions:pendingEvos.filter(Boolean),
+                  maxHp:clampHp($('fHp').value), moves:readMoves()};
       STAT_META.forEach(([k])=>{data[k]=parseInt(fields[k].value,10)||0;});
       if(pendingImg&&pendingImg.file){
         const blob=await shrink(pendingImg.file);
