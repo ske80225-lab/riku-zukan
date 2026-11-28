@@ -239,6 +239,25 @@
     background:#ffffff;border:1px solid #d0d0d0;border-radius:12px;padding:10px 12px;margin-bottom:8px;}
   .detail-moves .mrow .nm{font-size:14px;font-weight:700;}
   .detail-moves .mrow .dm{font-size:14px;font-weight:800;color:var(--atk);flex:none;}
+
+  /* --- かいふく --- */
+  .heal-section{margin-bottom:12px;}
+  .heal-section .lab{font-size:13px;font-weight:700;margin-bottom:8px;display:block;}
+  .heal-opts{display:flex;gap:8px;}
+  .heal-opt{flex:1;position:relative;}
+  .heal-opt input{position:absolute;opacity:0;pointer-events:none;}
+  .heal-opt span{display:block;text-align:center;padding:10px 4px;border:1px solid #d0d0d0;border-radius:10px;
+    background:#fff;font-size:14px;font-weight:800;cursor:pointer;}
+  .heal-opt input:checked + span{background:var(--hp);border-color:var(--hp);color:#fff;}
+  .heal-opt input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px;}
+  .heal-info{margin-top:8px;font-size:12px;color:var(--ink-soft);line-height:1.6;}
+  .heal-table{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;}
+  .heal-table div{background:#f3fbf5;border:1px solid #cdeed5;border-radius:8px;padding:6px 4px;text-align:center;font-size:12px;}
+  .heal-table b{display:block;font-size:15px;color:#2f9e44;}
+  .heal-big{margin-top:8px;background:#f3fbf5;border:1px solid #cdeed5;border-radius:8px;padding:8px;text-align:center;font-size:13px;}
+  .heal-big b{font-size:16px;color:#2f9e44;}
+  .detail-heal{background:#ffffff;border:1px solid #d0d0d0;border-radius:12px;padding:10px 12px;margin:0 0 14px;}
+  .detail-heal h3{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:16px;margin:0 0 4px;text-align:center;}
 </style>
 </head>
 <body>
@@ -282,6 +301,10 @@
     <div class="detail-moves" id="detailMoves">
       <h3>⚔️ わざ</h3>
       <div id="detailMoveList"></div>
+    </div>
+    <div class="detail-heal" id="detailHeal">
+      <h3 id="detailHealTitle"></h3>
+      <div id="detailHealBody"></div>
     </div>
     <div class="detail-chart" id="detailChart"></div>
     <div class="stat-list" id="detailStats"></div>
@@ -331,6 +354,16 @@
       <div class="move-row"><span class="mno">2</span><input type="text" class="mname" id="mv_name_2" placeholder="わざの なまえ" maxlength="20"><span class="mdlab">ダメージ</span><input type="text" class="mdmg" inputmode="numeric" id="mv_dmg_2" placeholder="0"></div>
       <div class="move-row"><span class="mno">3</span><input type="text" class="mname" id="mv_name_3" placeholder="わざの なまえ" maxlength="20"><span class="mdlab">ダメージ</span><input type="text" class="mdmg" inputmode="numeric" id="mv_dmg_3" placeholder="0"></div>
       <div class="move-row"><span class="mno">4</span><input type="text" class="mname" id="mv_name_4" placeholder="わざの なまえ" maxlength="20"><span class="mdlab">ダメージ</span><input type="text" class="mdmg" inputmode="numeric" id="mv_dmg_4" placeholder="0"></div>
+    </div>
+
+    <div class="heal-section">
+      <span class="lab">💚 かいふく</span>
+      <div class="heal-opts">
+        <label class="heal-opt"><input type="radio" name="fHeal" value=""><span>なし</span></label>
+        <label class="heal-opt"><input type="radio" name="fHeal" value="normal"><span>かいふく</span></label>
+        <label class="heal-opt"><input type="radio" name="fHeal" value="big"><span>大かいふく</span></label>
+      </div>
+      <div id="healInfo"></div>
     </div>
 
     <div class="chart-box"><div id="sheetChart"></div></div>
@@ -580,6 +613,33 @@
     $('mv_dmg_'+i).addEventListener('input',e=>{ e.target.value=e.target.value.replace(/[^0-9]/g,''); });
   });
 
+  // ---- かいふく ----
+  // normal：サイコロの目 × 10％（1→10％ … 6→60％）／ big：80％。回復量は小数点以下切り捨て
+  const DICE=['⚀','⚁','⚂','⚃','⚄','⚅'];
+  const HEAL_TITLE={normal:'💚 かいふく',big:'💚 大かいふく'};
+  function healAmount(hp,pct){ return Math.floor(hp*pct/100); }
+  function healHtml(type,hp){
+    if(type==='normal'){
+      return `<div class="heal-info">サイコロをふって、でた目 × 10％ だけ HPがかいふくする</div>
+        <div class="heal-table">${DICE.map((d,i)=>`<div>${d} ${i+1}　${(i+1)*10}％<b>+${healAmount(hp,(i+1)*10)}</b></div>`).join('')}</div>`;
+    }
+    if(type==='big'){
+      return `<div class="heal-big">ぜんぶのHPの 80％ がかいふく　<b>+${healAmount(hp,80)}</b></div>`;
+    }
+    return '';
+  }
+  function readHeal(){ const r=document.querySelector('input[name="fHeal"]:checked'); return r&&r.value?r.value:null; }
+  function setHeal(v){
+    const val = v==='normal'||v==='big' ? v : '';
+    document.querySelectorAll('input[name="fHeal"]').forEach(r=>r.checked=(r.value===val));
+    updateHealInfo();
+  }
+  function updateHealInfo(){ $('healInfo').innerHTML=healHtml(readHeal(),clampHp($('fHp').value)); }
+  document.querySelectorAll('input[name="fHeal"]').forEach(r=>r.addEventListener('change',updateHealInfo));
+  $('fHpRange').addEventListener('input',updateHealInfo);
+  $('fHp').addEventListener('input',updateHealInfo);
+  $('fHp').addEventListener('blur',updateHealInfo);
+
   function readStats(){const o={};STAT_META.forEach(([k])=>o[k]=parseInt(fields[k].value,10)||0);return o;}
   function updateSheetChart(){ $('sheetChart').innerHTML=radarChart(readStats(),{size:240,labels:true}); }
   STAT_META.forEach(([k])=>fields[k].addEventListener('input',updateSheetChart));
@@ -608,6 +668,13 @@
     $('detailMoveList').innerHTML = moves.slice(0,4).map(m=>
       `<div class="mrow"><span class="nm">${esc(m.name)}</span><span class="dm">${parseInt(m.damage,10)||0}</span></div>`
     ).join('');
+    // かいふく
+    const heal = it.heal==='normal'||it.heal==='big' ? it.heal : null;
+    $('detailHeal').style.display = heal ? 'block' : 'none';
+    if(heal){
+      $('detailHealTitle').textContent=HEAL_TITLE[heal];
+      $('detailHealBody').innerHTML=healHtml(heal, hp!=null?hp:HP_DEFAULT);
+    }
     $('detailChart').innerHTML=radarChart(it,{size:260,labels:true});
     $('detailStats').innerHTML=STAT_META.map(([k,lab,cssvar])=>{
       const v=it[k]??0;
@@ -736,6 +803,7 @@
     $('fDesc').value=it?(it.description||''):'';
     setHpValue(it&&it.maxHp!=null?it.maxHp:HP_DEFAULT);
     fillMoves(it?it.moves:null);
+    setHeal(it?it.heal:null);
     STAT_META.forEach(([k])=>fields[k].value=it?(it[k]??0):0);
     updateSheetChart();
     if(it&&it.imageUrl) setPhoto(`<img src="${it.imageUrl}" style="width:100%;height:100%;object-fit:cover">`);
@@ -804,7 +872,7 @@
     btnSave.innerHTML='<span class="spin"></span>ほぞん中…';
     try{
       const data={name, description:$('fDesc').value.trim(), evolutions:pendingEvos.filter(Boolean),
-                  maxHp:clampHp($('fHp').value), moves:readMoves()};
+                  maxHp:clampHp($('fHp').value), moves:readMoves(), heal:readHeal()};
       STAT_META.forEach(([k])=>{data[k]=parseInt(fields[k].value,10)||0;});
       if(pendingImg&&pendingImg.file){
         const blob=await shrink(pendingImg.file);
