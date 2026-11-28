@@ -342,10 +342,10 @@
     <div class="hp-box">
       <span class="lab">❤️ HP</span>
       <div class="hp-ctrl">
-        <input type="range" id="fHpRange" min="10" max="500" step="1" value="100">
+        <input type="range" id="fHpRange" min="10" max="800" step="1" value="100">
         <input type="text" inputmode="numeric" id="fHp" value="100">
       </div>
-      <div class="hp-hint">10 〜 500 のあいだで えらべます</div>
+      <div class="hp-hint">10 〜 800 のあいだで えらべます</div>
     </div>
 
     <div class="move-section">
@@ -576,8 +576,8 @@
   function setPhoto(content){ photoHolder.innerHTML=content; photoHolder.style.display='block'; photoHint.style.display='none'; }
   function clearPhoto(){ photoHolder.innerHTML=''; photoHolder.style.display='none'; photoHint.style.display='flex'; }
 
-  // ===== HP（10〜500）=====
-  const HP_MIN=10, HP_MAX=500, HP_DEFAULT=100;
+  // ===== HP（10〜800）=====
+  const HP_MIN=10, HP_MAX=800, HP_DEFAULT=100;
   function clampHp(v){ v=parseInt(v,10); if(isNaN(v)) v=HP_DEFAULT; return Math.max(HP_MIN,Math.min(HP_MAX,v)); }
   function setHpValue(v,{syncText=true}={}){
     const n=clampHp(v);
